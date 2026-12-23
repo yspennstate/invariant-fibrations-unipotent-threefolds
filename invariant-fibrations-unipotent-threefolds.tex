@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,array}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\hypersetup{pdftitle={Invariant fibrations over curves for unipotent automorphisms of threefolds},
+  pdfauthor={Joshua Paik and Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{3em}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}\ }
+\newcommand{\dashto}{\mathrel{\dashrightarrow}}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\NS}{\operatorname{NS}}
+% a target for the notation table: \nt{key}{text} places an anchor named key
+\newcommand{\nt}[2]{\hypertarget{nt:#1}{}\label{nt:#1}#2}
+% an unnumbered section as a target of a cross-reference
+\makeatletter
+\newcommand{\nonumberlabel}{\def\@currentlabel{}}
+\makeatother
+\title{Invariant fibrations over curves for unipotent automorphisms of threefolds}
+\author{Joshua Paik\and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An automorphism \(f\) of a smooth complex projective threefold \(X\) that acts on cohomology by a unipotent map other
+than the identity permutes the fibres of a dominant rational map from \(X\) onto a smooth projective curve, with
+connected general fibres. Earlier work of the authors gave such a map onto a curve or a surface. On a base surface we
+apply the classification of Diller and Favre; the one case that gives no pencil is a translation of infinite order on a
+simple abelian surface, and there \(f\) acts on cohomology with finite order. In dimension four the statement fails: on
+the square of a simple abelian surface the shear \((x,y)\mapsto(x+t,\,y+x)\) preserves the first projection and
+permutes the fibres of no rational map onto a curve.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let \leavevmode\phantomsection\label{nt:X}{\(X\)} be a smooth complex projective variety and \leavevmode\phantomsection\label{nt:f}{\(f\)} an automorphism of \(X\). Cantat asked
+\cite[Question~3.1]{Cantat} whether, when \(X\) has dimension three and the linear map \leavevmode\phantomsection\label{nt:fstar}{\(f^*\)} of
+\leavevmode\phantomsection\label{nt:HX}{\(H^*(X,\C)\)} is \leavevmode\phantomsection\label{nt:unip}{unipotent}, that is, \leavevmode\phantomsection\label{nt:id}{\(f^*-\mathrm{id}\)} is nilpotent, and different from the identity, the automorphism \(f\) permutes the fibres of a
+nontrivial meromorphic fibration. By this one means a dominant rational map
+\leavevmode\phantomsection\label{nt:pi}{\(\pi\colon X\dashto B\)} onto a normal projective variety \(B\) with \leavevmode\phantomsection\label{nt:dim}{\(0<\dim B<\dim X\)}, together with a
+birational transformation \leavevmode\phantomsection\label{nt:fB}{\(f_B\)} of \(B\) such that \(\pi\circ f=f_B\circ\pi\). We call such a triple
+\leavevmode\phantomsection\label{nt:trip}{\((B,\pi,f_B)\)} an \emph{invariant fibration} of \((X,f)\), and say that it is \emph{over a curve} when \(\dim B=1\).
+For surfaces the answer is the theorem of Gizatullin and Cantat: a parabolic automorphism preserves a unique genus one
+fibration; see \cite[Theorem~2.2.1]{LB} for the statement and its history. For threefolds, Lo Bianco showed that the
+norm of \leavevmode\phantomsection\label{nt:fn}{\((f^n)^*\)} grows like \(n^2\) or \(n^4\) \cite[Theorem~A]{LB}.
+
+An affirmative answer to Cantat's question in dimension three is given in \cite{PS} with the abundance theorem for
+threefolds, and in \cite[Theorem~1]{PS2} by an argument that avoids abundance. In both, the base \(B\) has dimension one or
+two, and the method does not decide which. Indeed, when the base is a surface the earlier arguments only bound the
+dimension of an image by two, and the question whether the base can always be taken to be a curve is left open in
+\cite{PS2}.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+Let \(X\) be a smooth complex projective threefold and \(f\) an automorphism of \(X\) whose action on \(H^*(X,\C)\) is
+unipotent and different from the identity. There are a smooth projective curve \leavevmode\phantomsection\label{nt:C}{\(C\)}, a dominant rational map
+\(\pi\colon X\dashto C\) with connected general fibres and an automorphism \(f_C\) of \(C\) such that
+\(\pi\circ f=f_C\circ\pi\).
+\end{theorem}
+
+The dimension restriction is necessary.
+
+\begin{theorem}\label{thm:four}
+Let \leavevmode\phantomsection\label{nt:S}{\(S\)} be a simple complex abelian surface, let \leavevmode\phantomsection\label{nt:tS}{\(t\in S\)} be a point of infinite order, and let
+\leavevmode\phantomsection\label{nt:XS}{\(X=S\times S\)} and \leavevmode\phantomsection\label{nt:fS}{\(f(x,y)=(x+t,\,y+x)\)}. Then \(f^*\) is unipotent and different from the identity on
+\(H^*(X,\C)\), and \(f\) permutes the fibres of the first projection \(X\to S\). There is no dominant rational map
+\leavevmode\phantomsection\label{nt:piG}{\(\pi\colon X\dashto \Gamma\)} onto a curve together with a birational transformation \(f_\Gamma\) of \(\Gamma\) such that
+\(\pi\circ f=f_\Gamma\circ\pi\).
+\end{theorem}
+
+So in higher dimension the right target for Cantat's question is an invariant fibration whose base has some dimension
+strictly between \(0\) and \(\dim X\), not necessarily one.
+
+\subsection{The idea of the proof}
+Start from an invariant fibration over a surface \(B\). The transformation \(f_B\) has first dynamical degree one,
+because a dynamical degree of the base is bounded by one of \(X\) \cite[Theorem~1.1]{DN}. Diller and Favre classified
+birational transformations of surfaces with first dynamical degree one \cite[Theorem~0.2]{DF}: up to conjugacy, either
+\(f_B\) preserves a rational or an elliptic fibration, which gives an invariant fibration of \(X\) over a curve at once,
+or an iterate of \(f_B\) is an automorphism isotopic to the identity. In the second case an iterate lies in the identity
+component of the automorphism group, and the Zariski closure of the group it generates is a commutative algebraic group
+that commutes with \(f_B\). Quotienting by a one-dimensional subgroup again gives a pencil, unless the group is a simple
+abelian surface acting on itself by translations. This leaves one configuration: the base is a simple abelian surface
+\(A\) and \(f_B\) is a translation by a point of infinite order (\cref{prop:base}).
+
+In that configuration the map \(X\to A\) is a morphism, and every object defined by the fibration alone is invariant
+under a dense group of translations of \(A\). The locus over which the fibres are singular is such an object, so the
+fibration is smooth; the moduli point of the fibre is another, so the fibration is isotrivial. After pulling back by a
+multiplication map of \(A\), the threefold is a product with a curve of genus at least two, or an abelian threefold, or
+the fibres are rational. In the first two cases the lifted automorphism has finite order on cohomology because the
+endomorphism algebra of the relevant abelian varieties has no nilpotent elements; in the third case \(f^*\) has only
+Jordan blocks of size at most two, which Lo Bianco's theorem excludes (\cref{prop:abelian}).
+
+In dimension four the same translation sits under a shear of \(S\times S\), and the fibres of a hypothetical pencil are
+effective divisors on an abelian variety. The shear fixes their common numerical class, which therefore is not ample, so
+each of them is invariant under an abelian subvariety of positive dimension, and this subvariety must be the second factor; the pencil then descends to a pencil on \(S\) invariant under a translation of infinite
+order, which cannot exist on a simple abelian surface (\cref{sec:four}).
+
+\subsection{Conventions}
+Varieties are over \(\C\). A rational map \leavevmode\phantomsection\label{nt:pih}{\(\pi\)} and a birational transformation \(h\) of its target \leavevmode\phantomsection\label{nt:comm}{\emph{commute with}}
+\(f\) when \(\pi\circ f=h\circ\pi\) as rational maps; we then also say that \(f\) permutes the fibres of \(\pi\). For a
+point \leavevmode\phantomsection\label{nt:t}{\(t\)} of an abelian variety we write \leavevmode\phantomsection\label{nt:tau}{\(\tau_t\)} for the translation by \(t\). For an abelian
+variety \leavevmode\phantomsection\label{nt:Agen}{\(A\)} and a closed subset \(Z\) we write \leavevmode\phantomsection\label{nt:St}{\(\St(Z)=\{a\in A: Z+a=Z\}\)}, a closed subgroup of \(A\).
+The first dynamical degree of a dominant rational self-map is denoted \leavevmode\phantomsection\label{nt:lambda}{\(\lambda_1\)}; for an automorphism of
+a compact Kähler manifold it is the spectral radius of its action on \leavevmode\phantomsection\label{nt:H11}{\(H^{1,1}\)}.
+
+\section{Pencils from invariant functions}\label{sec:pencil}
+
+\begin{lemma}\label{lem:descend}
+Let \leavevmode\phantomsection\label{nt:X2}{\(X\)} be a normal projective variety with an automorphism \(f\), and let \leavevmode\phantomsection\label{nt:psi2}{\(\psi\colon X\dashto \Gamma\)} be a dominant
+rational map onto a projective curve and \(f_\Gamma\) a birational transformation of \(\Gamma\) with \(\psi\circ f=f_\Gamma\circ\psi\).
+Then there are a smooth projective curve \leavevmode\phantomsection\label{nt:C2}{\(C\)}, a dominant rational map \(\pi\colon X\dashto C\) with connected general
+fibres and an automorphism \(f_C\) of \(C\) with \(\pi\circ f=f_C\circ\pi\).
+\end{lemma}
+
+\begin{proof}
+Write \leavevmode\phantomsection\label{nt:CX}{\(\C(X)\)} for the function field and let \leavevmode\phantomsection\label{nt:Kfield}{\(K\)} be the algebraic closure of \leavevmode\phantomsection\label{nt:psiCG}{\(\psi^*\C(\Gamma)\)} in \(\C(X)\). It is
+finitely generated of transcendence degree one, hence \(K=\C(C)\) for a unique smooth projective curve \(C\), and the
+inclusion \(K\subset\C(X)\) is a dominant rational map \(\pi\colon X\dashto C\). The field automorphism
+\leavevmode\phantomsection\label{nt:r2}{\(r\mapsto r\circ f\)} of \(\C(X)\) maps \(\psi^*\C(\Gamma)\) onto itself, since the composite with \(f\) of the pull-back by \(\psi\) of a function
+on \(\Gamma\) is the pull-back of its composite with \(f_\Gamma\), and likewise for \(f^{-1}\) and \(f_\Gamma^{-1}\). It therefore preserves the algebraic closure \(K\), and so induces a birational
+transformation of \(C\), that is an automorphism \(f_C\), with \(\pi\circ f=f_C\circ\pi\).
+
+Let \leavevmode\phantomsection\label{nt:nu}{\(\nu\colon\widetilde X\to X\)} be a resolution of the indeterminacy of \(\pi\) with \(\widetilde X\) normal, and
+\leavevmode\phantomsection\label{nt:pitilde}{\(\tilde\pi=\pi\circ\nu\)}. In the Stein factorization \leavevmode\phantomsection\label{nt:Cp}{\(\widetilde X\to C'\to C\)} of \(\tilde\pi\)
+\cite[III, Corollary~11.5]{Har}, the curve \(C'\) is the normalization of \(C\) in a subfield of \(\C(X)\) algebraic over
+\(K\), hence in \(K\) itself, so \(C'\to C\) is an isomorphism and the fibres of \(\tilde\pi\) are connected. The general
+fibres of \(\pi\) are the images of general fibres of \(\tilde\pi\), hence connected.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+Let \((B,\pi,f_B)\) be an invariant fibration of \((X,f)\), where \(X\) is normal projective. Suppose that there are a
+dominant rational map \leavevmode\phantomsection\label{nt:rho2}{\(\rho\colon B\dashto\Gamma\)} onto a curve and a birational transformation \(f_\Gamma\) of \(\Gamma\) with
+\(\rho\circ f_B=f_\Gamma\circ\rho\); this holds in particular when \(f_B\) has finite order. Then the conclusion of
+\cref{lem:descend} holds for \((X,f)\).
+\end{lemma}
+
+\begin{proof}
+Apply \cref{lem:descend} to \leavevmode\phantomsection\label{nt:psirho}{\(\psi=\rho\circ\pi\)}. If \leavevmode\phantomsection\label{nt:k2}{\(f_B^k=\mathrm{id}\)}, the finite group generated by \(f_B\) acts on
+\(\C(B)\) with invariant field of transcendence degree \(\dim B\ge 1\); a nonconstant invariant function
+\leavevmode\phantomsection\label{nt:P1}{\(\rho\colon B\dashto\mathbf P^1\)} satisfies \(\rho\circ f_B=\rho\).
+\end{proof}
+
+\section{Surface transformations of bounded degree}\label{sec:bounded}
+
+\begin{proposition}\label{prop:base}
+Let \leavevmode\phantomsection\label{nt:Bp}{\(B'\)} be a smooth projective surface and \leavevmode\phantomsection\label{nt:phi}{\(\varphi\)} a birational transformation of \(B'\) such
+that \leavevmode\phantomsection\label{nt:n3}{\(\varphi^n\)} is an automorphism acting trivially on \leavevmode\phantomsection\label{nt:HR}{\(H^2(B',\mathbf R)\)} for some \(n\ge1\). Then one of the
+following holds.
+\begin{enumerate}
+\item There are a dominant rational map \leavevmode\phantomsection\label{nt:rho3}{\(\rho\colon B'\dashto\Gamma\)} onto a curve and a birational transformation \(f_\Gamma\) of
+\(\Gamma\) with \(\rho\circ\varphi=f_\Gamma\circ\rho\).
+\item \(B'\) is a simple abelian surface and \(\varphi\) is a translation by a point of infinite order.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The automorphism group of \(B'\) is a group scheme locally of finite type \cite{MO}; its identity component
+\leavevmode\phantomsection\label{nt:Aut0}{\(\Aut^0(B')\)} is a connected algebraic group. The automorphism \leavevmode\phantomsection\label{nt:h3}{\(h=\varphi^n\)} fixes the class of an ample
+divisor, so by the theorem of Fujiki and Lieberman \cite{Fuj,Lie} (see \cite[Theorem~2.1.3]{LB} for the form used here)
+some power \leavevmode\phantomsection\label{nt:gamma0}{\(\gamma_0=h^m\)} lies in \(\Aut^0(B')\). Let \leavevmode\phantomsection\label{nt:G}{\(G\)} be the Zariski closure in \(\Aut^0(B')\) of the
+group generated by \(\gamma_0\). It is a commutative algebraic group.
+
+Every element of \(G\) commutes with \(\varphi\). Indeed, let \leavevmode\phantomsection\label{nt:Gphi}{\(\Gamma_\varphi\subset B'\times B'\)} be the closure of the
+graph of \(\varphi\). For \leavevmode\phantomsection\label{nt:gamma}{\(\gamma\in\Aut^0(B')\)} the closure of the graph of \(\gamma\varphi\gamma^{-1}\) is
+\((\gamma\times\gamma)(\Gamma_\varphi)\), so the elements commuting with \(\varphi\) form the stabilizer of the closed
+subvariety \(\Gamma_\varphi\) under the diagonal action, which is a closed subgroup. It contains \(\gamma_0\), hence \(G\).
+
+If \(G\) is finite, then \(\gamma_0\) and hence \(\varphi\) has finite order, and an invariant rational function gives
+alternative (1) with \(f_\Gamma=\mathrm{id}\). Assume from now on that the identity component \leavevmode\phantomsection\label{nt:G0}{\(G^0\)} is positive dimensional.
+It acts faithfully on \(B'\), commutes with \(\varphi\), and is commutative and connected.
+
+Suppose first that \(G^0\) contains a closed connected subgroup \leavevmode\phantomsection\label{nt:Rsub}{\(R\)} of dimension one. A general orbit of \(R\) is a
+curve, since otherwise \(R\) would fix a dense set of points and so act trivially. By Rosenlicht's theorem
+\cite[Theorem~2]{Ros} there are a curve \(\Gamma\) and a dominant rational map \(\rho\colon B'\dashto\Gamma\) with
+\leavevmode\phantomsection\label{nt:CBR}{\(\rho^*\C(\Gamma)=\C(B')^R\)}, the field of \(R\)-invariant rational functions. Since \(\varphi\) and \(\varphi^{-1}\)
+commute with every element of \(R\), the automorphism \leavevmode\phantomsection\label{nt:r3}{\(r\mapsto r\circ\varphi\)} of \(\C(B')\) preserves \(\C(B')^R\),
+and so induces a birational transformation \(f_\Gamma\) of \(\Gamma\) with \(\rho\circ\varphi=f_\Gamma\circ\rho\). This is
+alternative (1).
+
+Suppose now that \(G^0\) contains no closed connected subgroup of dimension one. By Chevalley's theorem
+\cite[Theorem~1.1]{Con} \(G^0\) has a connected linear closed subgroup \leavevmode\phantomsection\label{nt:L}{\(L\)} with \(G^0/L\) an abelian variety. A
+positive dimensional connected commutative linear group contains a copy of \leavevmode\phantomsection\label{nt:Gm}{\(\mathbf G_m\)} or of \(\mathbf G_a\), so
+\(L\) is trivial and \(G^0\) is an abelian variety without elliptic curves. For \leavevmode\phantomsection\label{nt:x3}{\(x\in B'\)} the identity component
+\leavevmode\phantomsection\label{nt:Mx}{\(M_x\)} of the stabilizer of \(x\) is an abelian subvariety of \(G^0\). Let \leavevmode\phantomsection\label{nt:d0}{\(d_0\)} be the least dimension of the
+\(M_x\); the points with \(\dim M_x=d_0\) form a dense open set \leavevmode\phantomsection\label{nt:U}{\(U\)}. An abelian variety has only countably many abelian
+subvarieties, each determined by its lattice of periods, and \(U\) is not a countable union of proper closed subsets, so
+there is one abelian subvariety \leavevmode\phantomsection\label{nt:M}{\(M\)} whose fixed locus contains \(U\). Then \(M\) acts trivially, so \(M=0\) and
+\(d_0=0\). Thus a general orbit is isomorphic to the quotient of \(G^0\) by a finite group, an abelian variety of
+dimension \(\dim G^0\). An orbit of dimension one would be an elliptic curve isogenous to \(G^0\), which has no elliptic
+curves; hence \(\dim G^0=2\), and a general orbit is open. Being complete, it is also closed, so \(B'\) is this orbit:
+an abelian surface isogenous to \(G^0\), hence simple, on which \(G^0\) acts transitively by translations.
+
+A rational map from a smooth variety to an abelian variety is a morphism \cite[Theorem~3.1]{Mil}. Applied to
+\(\varphi\) and \(\varphi^{-1}\), this shows that \(\varphi\) is an automorphism of the abelian surface \(B'\). It
+commutes with the transitive group of translations \(G^0\), hence is itself a translation:
+\leavevmode\phantomsection\label{nt:x0}{\(\varphi(x_0+a)=\varphi(x_0)+a\)} for all \(a\). If the translation has finite order, then so has \(\varphi\), and the third paragraph of this proof gives
+alternative (1); otherwise we are in alternative (2).
+\end{proof}
+
+\section{Translations of simple abelian surfaces}\label{sec:abelian}
+
+\begin{lemma}\label{lem:dense}
+Let \leavevmode\phantomsection\label{nt:A}{\(A\)} be a simple abelian surface and \leavevmode\phantomsection\label{nt:tA}{\(t\in A\)} a point of infinite order. A closed subset \leavevmode\phantomsection\label{nt:Z4}{\(Z\subset A\)}
+with \(Z+t=Z\) is empty or equal to \(A\). A rational function \leavevmode\phantomsection\label{nt:r4}{\(r\)} on \(A\) with \(r\circ\tau_t=r\) is constant.
+\end{lemma}
+
+\begin{proof}
+The closure of the group generated by \(t\) is a closed subgroup whose identity component is an abelian subvariety, which is
+\(0\) or \(A\). It is not \(0\), since \(t\) has infinite order, so the group generated by \(t\) is dense. The stabilizer
+\(\St(Z)\) is closed and contains \(t\), so \(\St(Z)=A\), and \(Z\) is empty or all of \(A\). For the second claim, the polar divisor of \(r\) is a
+closed set invariant under \(\tau_t\), hence empty, so \(r\) is regular on the projective variety \(A\) and constant.
+\end{proof}
+
+\begin{proposition}\label{prop:abelian}
+Let \leavevmode\phantomsection\label{nt:X4}{\(X\)} be a smooth projective threefold with an automorphism \(f\), let \(A\) be a simple abelian surface and
+\(t\in A\) a point of infinite order, and let \leavevmode\phantomsection\label{nt:piA}{\(\pi\colon X\dashto A\)} be a dominant rational map with connected general
+fibres such that \(\pi\circ f=\tau_t\circ\pi\). Then \(f^*\) has finite order on \(H^*(X,\C)\).
+\end{proposition}
+
+\begin{proof}
+\step{The map is a smooth morphism.}
+By \cite[Theorem~3.1]{Mil} \(\pi\) is a morphism, and \(\pi\circ f=\tau_t\circ\pi\) holds everywhere. Let \leavevmode\phantomsection\label{nt:Zcrit}{\(Z\subset A\)}
+be the image of the closed set of points where \(\pi\) is not smooth. Since \(f\) is an automorphism over \(\tau_t\), we
+have \(Z+t=Z\), and \(Z\ne A\) by generic smoothness. By \cref{lem:dense} \(Z\) is empty, so \(\pi\) is smooth and
+proper. Its Stein factorization is finite and birational over the normal surface \(A\), hence an isomorphism, so
+\leavevmode\phantomsection\label{nt:O}{\(\pi_*\mathcal O_X=\mathcal O_A\)} and every fibre is a smooth connected curve of one genus \leavevmode\phantomsection\label{nt:genus}{\(g\)}.
+
+\step{The fibres are all isomorphic.}
+Assume \(g\ge1\). The family \(\pi\) induces a morphism \leavevmode\phantomsection\label{nt:mu}{\(\mu\colon A\to M_g\)} to the coarse moduli space of curves of
+genus \(g\). Since \(f\) maps the fibre over \leavevmode\phantomsection\label{nt:a4}{\(a\)} isomorphically onto the fibre over \(a+t\), we have
+\(\mu\circ\tau_t=\mu\), and \cref{lem:dense} applied to the closed sets \(\mu^{-1}(\mu(a))\) shows that \(\mu\) is
+constant. By the theorem of Fischer and Grauert \cite{FG} \(\pi\) is a locally trivial holomorphic fibre bundle with fibre
+a fixed curve \leavevmode\phantomsection\label{nt:C0}{\(C_0\)}.
+
+\step{Rational fibres.}
+Assume \(g=0\). The class \leavevmode\phantomsection\label{nt:eta}{\(\eta=-\tfrac12 c_1(K_X)\)} restricts to the generator of \(H^2\) of each fibre, so by the
+Leray--Hirsch theorem \leavevmode\phantomsection\label{nt:HQ}{\(H^*(X,\Q)=\pi^*H^*(A,\Q)\oplus\pi^*H^*(A,\Q)\,\eta\)}. The translation \(\tau_t\) is homotopic to
+the identity, so \(f^*\pi^*=\pi^*\tau_t^*=\pi^*\). The class \(f^*\eta-\eta\) has degree zero on the fibres, hence
+\(f^*\eta=\eta+\pi^*\beta\) for some \leavevmode\phantomsection\label{nt:beta}{\(\beta\in H^2(A,\Q)\)}. It follows that \leavevmode\phantomsection\label{nt:one}{\((f^*-1)\)} maps \(H^*(X,\Q)\) into
+\(\pi^*H^*(A,\Q)\) and kills \(\pi^*H^*(A,\Q)\), so \((f^*-1)^2=0\). Thus \(f^*\) is unipotent with Jordan blocks of size at
+most two, and \(\lambda_1(f)=1\). If \(f^*\) had infinite order, Lo Bianco's theorem \cite[Theorem~A]{LB} would give a
+Jordan block of size three or five on \(H^2(X,\C)\). Hence \(f^*\) has finite order.
+
+\step{A multiplication cover.}
+Assume \(g\ge1\). The automorphisms of \(C_0\) that act trivially on \leavevmode\phantomsection\label{nt:HZ}{\(H^1(C_0,\Z)\)} form a group \leavevmode\phantomsection\label{nt:P}{\(P\)}: it is trivial if
+\(g\ge2\), and it is the group of translations if \(g=1\). The quotient \leavevmode\phantomsection\label{nt:AutC}{\(\Aut(C_0)/P\)} is finite, and the bundle has a
+monodromy homomorphism \leavevmode\phantomsection\label{nt:pi1}{\(\pi_1(A)\to\Aut(C_0)/P\)}; its image is a finite abelian group, so its kernel contains
+\leavevmode\phantomsection\label{nt:m4}{\(m\,\pi_1(A)\)} for some \(m\ge1\). Let \leavevmode\phantomsection\label{nt:App}{\(A''=A\)} and \([m]\colon A''\to A\) the multiplication by \(m\), and put
+\leavevmode\phantomsection\label{nt:Xpp}{\(X''=X\times_{A,[m]}A''\)} with projections \leavevmode\phantomsection\label{nt:p4}{\(p\colon X''\to X\)} and \(\pi''\colon X''\to A''\). Then \(p\) is
+finite étale, \(\pi''\) is a smooth fibre bundle with connected fibres \(C_0\), whose transition functions lie in \(P\), and
+\(X''\) is connected. Choose \leavevmode\phantomsection\label{nt:tpp}{\(t''\in A''\)} with \(mt''=t\). The automorphism \leavevmode\phantomsection\label{nt:fpp}{\(f''(x,a)=(f(x),a+t'')\)} of \(X''\)
+satisfies \(p\circ f''=f\circ p\) and \(\pi''\circ f''=\tau_{t''}\circ\pi''\). Since \(p^*\) is injective on rational
+cohomology and \(f''^*p^*=p^*f^*\), it suffices to show that \(f''^*\) has finite order on \(H^*(X'',\C)\).
+
+\step{Genus at least two.}
+If \(g\ge2\), the group \(P\) is trivial, so \(X''\cong A''\times C_0\) and \(\pi''\) is the first projection. Then
+\leavevmode\phantomsection\label{nt:psia}{\(f''(a,c)=(a+t'',\psi_a(c))\)} with \(\psi_a\in\Aut(C_0)\) depending continuously on \(a\); as \(\Aut(C_0)\) is finite,
+\leavevmode\phantomsection\label{nt:psi4}{\(\psi_a=\psi\)} is constant. With \leavevmode\phantomsection\label{nt:k4}{\(k\)} the order of \(\psi\), the map \(f''^k=\tau_{kt''}\times\mathrm{id}\) is homotopic
+to the identity, so \(f''^{*k}=1\).
+
+\step{Genus one.}
+Let \(g=1\). Now \(P\cong C_0\) acts on the fibres by translations, so the local system \leavevmode\phantomsection\label{nt:R1}{\(R^1\pi''_*\Q\)} is constant. By
+Deligne's theorem \cite[Proposition~2.4 and (2.6.2)]{Del} the Leray spectral sequence of \(\pi''\) degenerates; hence
+\leavevmode\phantomsection\label{nt:b1}{\(b_1(X'')=b_1(A'')+2=6\)} and the restriction \(H^1(X'',\Q)\to H^1(F,\Q)\) to a fibre \leavevmode\phantomsection\label{nt:F}{\(F\)} is surjective. Let
+\leavevmode\phantomsection\label{nt:W}{\(W=\Alb(X'')\)}, an abelian threefold, and \leavevmode\phantomsection\label{nt:Phi}{\(\Phi\colon X''\to W\)} the Albanese map. By the universal property
+\(\pi''=\theta\circ\Phi\) for a morphism \leavevmode\phantomsection\label{nt:theta}{\(\theta\colon W\to A''\)}, which is a homomorphism followed by a translation
+\cite[Corollary~2.2]{Mil}, surjective, hence smooth. On each fibre \(F\) the map \leavevmode\phantomsection\label{nt:PhiF}{\(\Phi|_F\)} induces an injection
+\leavevmode\phantomsection\label{nt:H1}{\(H_1(F,\Q)\to H_1(W,\Q)\)}, so it is a nonconstant map from an elliptic curve to an abelian variety, hence an isogeny onto
+a translate of an elliptic curve contained in a fibre of \(\theta\). It follows that \(\Phi\) is quasi-finite and proper,
+hence finite, and surjective since \(\dim X''=\dim W\). At every point \leavevmode\phantomsection\label{nt:dPhi}{\(x\)} the differential \(d\Phi_x\) is injective: a vector it kills is killed by
+\(d\pi''_x=d\theta\circ d\Phi_x\), so it is tangent to the fibre, where \(\Phi\) is an isogeny. As \(\dim X''=\dim W\),
+\(d\Phi_x\) is an isomorphism and \(\Phi\) is étale. A connected finite étale cover of an abelian variety is an abelian variety
+\cite[\S18, Theorem]{Mum}, so \(X''\) is an abelian threefold.
+
+Fix an origin, so that \(\pi''\) is a homomorphism, and let \leavevmode\phantomsection\label{nt:E}{\(E\)} be the identity component of its kernel, an elliptic
+curve. Write \leavevmode\phantomsection\label{nt:cu}{\(f''=\tau_c\circ u\)} with \(u\) a group automorphism \cite[Corollary~2.2]{Mil}. Since \(f''\) maps fibres of
+\(\pi''\) to fibres, \(u\) maps \leavevmode\phantomsection\label{nt:ker}{\(\ker\pi''\)} into itself, hence \(u(E)=E\). Since \(f''\) induces a translation of
+\(A''\), the endomorphism \(u-1\) maps \(X''\) into \(\ker\pi''\), hence into \(E\). The restriction of \(u\) to \(E\) is a
+group automorphism of an elliptic curve and has finite order \leavevmode\phantomsection\label{nt:k1}{\(k\)}. Then \(u^k-1\) maps \(X''\) into \(E\) and vanishes on
+\(E\), so it factors through a homomorphism from \leavevmode\phantomsection\label{nt:XE}{\(X''/E\)} to \(E\). The abelian surface \(X''/E\) is isogenous to the simple
+surface \(A''\), so it has no nonzero homomorphism to an elliptic curve, and \(u^k=1\). Thus \(f''^k\) is a translation, and
+\(f''^{*k}=1\).
+\end{proof}
+
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.1}}\label{sec:proof}
+
+By \cite[Theorem~1]{PS2} there is an invariant fibration \leavevmode\phantomsection\label{nt:trip5}{\((B,\pi,f_B)\)} of \((X,f)\) with \(\dim B\in\{1,2\}\) and
+connected general fibres. If \(\dim B=1\), we apply \cref{lem:descend} with \leavevmode\phantomsection\label{nt:psi5}{\(\psi=\pi\)}. Assume \(\dim B=2\), and
+replace \(B\) by a resolution of singularities, on which \(f_B\) is still a birational transformation commuting with
+\(\pi\).
+
+Since \(f^*\) is unipotent, \(\lambda_1(f)=1\). By \cite[Theorem~1.1]{DN}, applied with \leavevmode\phantomsection\label{nt:p5}{\(p=1\)}, we have
+\(\lambda_1(f)=\max\{\lambda_1(f_B),\lambda_1(f|\pi)\}\ge\lambda_1(f_B)\), where \leavevmode\phantomsection\label{nt:rel}{\(\lambda_1(f|\pi)\)} is the relative first dynamical degree, and \(\lambda_1(f_B)\ge1\) always, so
+\(\lambda_1(f_B)=1\). By \cite[Theorem~0.2]{DF}, after conjugating \(f_B\) by a birational map \leavevmode\phantomsection\label{nt:B5}{\(B\dashto B'\)} onto a smooth
+compact Kähler surface, exactly one of the following holds: the norms of \leavevmode\phantomsection\label{nt:n5}{\((f_B^n)^*\)} grow linearly and \(f_B\) preserves
+a rational fibration; they grow quadratically and \(f_B\) is an automorphism preserving an elliptic fibration; or they are
+bounded and some iterate \(f_B^n\) is an automorphism isotopic to the identity. The surface \(B'\) is bimeromorphic to a
+projective surface, so its algebraic dimension is two and it is projective by the theorem of Chow and Kodaira \cite{CK}. In the first two cases \(f_B\) permutes the fibres of a
+fibration of \(B'\) over a curve, and \cref{lem:finite} gives the theorem.
+
+In the bounded case \(f_B^n\) acts trivially on \(H^2(B',\mathbf R)\), being isotopic to the identity, and
+\cref{prop:base} applies to \leavevmode\phantomsection\label{nt:phi5}{\(\varphi=f_B\)}. In its first alternative \cref{lem:finite} gives the theorem. In the second,
+\leavevmode\phantomsection\label{nt:A5}{\(B'=A\)} is a simple abelian surface and \(f_B=\tau_t\) with \(t\) of infinite order, and the composite
+\(X\dashto B\dashto A\) has connected general fibres and commutes with \(f\) and \(\tau_t\). By \cref{prop:abelian}
+\(f^*\) has finite order. A unipotent map of finite order is the identity, contrary to the hypothesis. \qed
+
+\section{Fourfolds}\label{sec:four}
+
+\begin{proof}[Proof of \cref{thm:four}]
+Write \leavevmode\phantomsection\label{nt:u}{\(u(x,y)=(x,\,x+y)\)}, so that \leavevmode\phantomsection\label{nt:tau0}{\(f=\tau_{(t,0)}\circ u\)}. Translations act trivially on cohomology, so
+\leavevmode\phantomsection\label{nt:ustar}{\(f^*=u^*\)}. On \(H^1(X,\Z)=H^1(S,\Z)\oplus H^1(S,\Z)\) the map \(u^*-1\) is nonzero with square zero, and
+\leavevmode\phantomsection\label{nt:Lam}{\(H^*(X,\C)=\Lambda^*H^1(X,\C)\)}, so \(f^*\) is unipotent and different from the identity. The first projection
+\leavevmode\phantomsection\label{nt:p1}{\(p_1\)} satisfies \(p_1\circ f=\tau_t\circ p_1\).
+
+Suppose \leavevmode\phantomsection\label{nt:piG6}{\(\pi\colon X\dashto\Gamma\)} and \(f_\Gamma\) are as in the statement. Replacing \(\Gamma\) by the normalization of its projective closure, we may take \(\Gamma\) smooth and projective, so that \(f_\Gamma\) is an automorphism. For a general point \leavevmode\phantomsection\label{nt:c6}{\(c\in\Gamma\)} let
+\leavevmode\phantomsection\label{nt:Dc}{\(D_c\)} be the closure of \(\pi^{-1}(c)\), an effective divisor. The divisors \(D_c\) are algebraically
+equivalent to one another, so they have one class \leavevmode\phantomsection\label{nt:delta}{\(\delta\in\NS(X)\)}, and \(f(D_c)=D_{f_\Gamma(c)}\) for general \(c\). Hence
+\(u^*\delta=f^*\delta=\delta\).
+
+\step{The class is not ample.}
+If \(\delta\) were ample, its Hermitian form on the tangent space \leavevmode\phantomsection\label{nt:T0}{\(T_0X\)} would be positive definite and preserved by the
+complex linear map \leavevmode\phantomsection\label{nt:du}{\(du\)}, which also preserves the lattice \leavevmode\phantomsection\label{nt:H1Z}{\(H_1(X,\Z)\)}. The group of such maps is compact and discrete,
+hence finite, so \(u\) would have finite order. But \leavevmode\phantomsection\label{nt:n6}{\(u^n(x,y)=(x,\,nx+y)\)}, so \(u\) has infinite order.
+
+\step{The fibres are invariant under the second factor.}
+For general \(c\) the divisor \(D_c\) is effective and not ample, so \(\St(D_c)\) is infinite
+\cite[\S6, Application~1]{Mum}, and its identity component \leavevmode\phantomsection\label{nt:Kc}{\(K_c\)} is a nonzero abelian subvariety different from \(X\).
+Since \(X\) is isogenous to \(S\times S\) with \(S\) simple, every abelian subvariety of \(X\) has dimension \(0\), \(2\) or
+\(4\) \cite[\S19, Theorem~1]{Mum}, so \(\dim K_c=2\). There are only countably many abelian subvarieties, so one of them,
+\leavevmode\phantomsection\label{nt:K}{\(K\)}, equals \(K_c\) for an uncountable, hence Zariski dense, set \leavevmode\phantomsection\label{nt:Sigma}{\(\Sigma\)} of points \(c\). For \leavevmode\phantomsection\label{nt:k6}{\(k\in K\)} the
+rational maps \(\pi\circ\tau_k\) and \(\pi\) agree on \(D_c\) for every \(c\in\Sigma\), whose union is dense in \(X\), so
+\(\pi\circ\tau_k=\pi\). Consequently \(K\subset\St(D_c)\) for every general \(c\), and \(K\) is the identity component of
+\(\St(D_c)\) for all general \(c\). Since \leavevmode\phantomsection\label{nt:D6}{\(f(D)+a=f(D+u^{-1}(a))\)} for every divisor \(D\), we have
+\(\St(f(D_c))=u(\St(D_c))\), and as \(f(D_c)=D_{f_\Gamma(c)}\) is again general, \(u(K)=K\).
+
+Let \leavevmode\phantomsection\label{nt:N}{\(N=u-1\)}, so \(N(x,y)=(0,x)\) and \(N(K)\subset K\). If \(p_1(K)\ne0\), then \(p_1(K)=S\) because \(S\) is simple, and
+\leavevmode\phantomsection\label{nt:zS}{\(N(K)=0\times S\)} is contained in \(K\); comparing dimensions, \(K=0\times S\) and \(p_1(K)=0\), a contradiction. Hence
+\(p_1(K)=0\) and \(K=0\times S\).
+
+\step{Descent to \(S\).}
+As \(\pi\) is invariant under translations by \(0\times S\), it factors as \leavevmode\phantomsection\label{nt:pibar}{\(\pi=\bar\pi\circ p_1\)} for a dominant rational
+map \(\bar\pi\colon S\dashto\Gamma\), and \(\bar\pi\circ\tau_t=f_\Gamma\circ\bar\pi\). The indeterminacy locus \leavevmode\phantomsection\label{nt:I}{\(I\)} of
+\(\bar\pi\) is finite and satisfies \(I+t=I\), hence is empty by \cref{lem:dense}, so \(\bar\pi\) is a morphism. Two of its
+fibres are disjoint, so a fibre \leavevmode\phantomsection\label{nt:Phi0}{\(\Phi_0\)} is an effective divisor with \(\Phi_0^2=0\). It is not ample, so
+\(\St(\Phi_0)\) is infinite \cite[\S6, Application~1]{Mum} and \(S\) contains an elliptic curve, which contradicts the
+simplicity of \(S\).
+\end{proof}
+
+\nonumberlabel\section*{Open problems}\label{sec:open}
+\begin{itemize}
+\item When \((f^n)^*\) grows quadratically in \(n\), can the curve fibration of \cref{thm:main} be chosen to be a morphism on \(X\) itself? The pencil produced here is the
+composite of the map of \cite{PS2}, which may have indeterminacy, with a fibration of the base surface, and nothing in the
+argument removes the base locus.
+\item In dimension four and higher, does every automorphism acting unipotently and nontrivially on cohomology permute the
+fibres of a dominant rational map onto a variety of dimension strictly between \(0\) and \(\dim X\)? \Cref{thm:four} shows
+that a curve cannot be asked for, and the proof of \cite{PS2} uses dimension three in its control of periodic curves.
+\item Which bases occur in dimension four? In \cref{thm:four} the base is an abelian surface and the induced map is a
+translation. \Cref{lem:finite,prop:base} and the argument of \cref{sec:proof} apply to a base surface in any dimension: unless
+the induced map is birationally conjugate to a translation of infinite order on a simple abelian surface, there is an
+invariant pencil. For a base of
+dimension three no comparable classification of the induced transformation is available.
+\item To what extent is the curve fibration of \cref{thm:main} determined by \(f\)? For \leavevmode\phantomsection\label{nt:fopen}{\(f(x,y,z)=(x,\,y+x,\,z)\)} on a
+product of three elliptic curves the projections to the first and to the third factor are both invariant, so it is not
+unique in general. In this example \((f^n)^*\) grows quadratically in \(n\). Which automorphisms with this growth permute the
+fibres of only one pencil?
+\end{itemize}
+
+\section*{Code and data availability}
+No computer code is used in the proofs. The source of this paper is in the
+\href{https://github.com/yspennstate/invariant-fibrations-over-curves}{paper repository}. The
+\href{https://github.com/yspennstate/math-brain-public}{Math Brain} project~\cite{MathBrainRepo,MathBrainPaper} and the
+Brain Framework~\cite{BrainFramework} describe how the earlier arguments and objections were organized.
+The Math Brain research atlas is online at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with Claude, Codex and Gemini agents connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain
+framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103). Joshua Paik's contribution was unfunded.
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above. Joshua Paik reports nothing to declare.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The authors chose the
+project and its problems, among them Cantat's Question~3.1 and the questions left open in~\cite{PS2}. The argument rests on the invariant fibration of~\cite{PS2}, the classification of Diller and Favre~\cite{DF},
+the comparison of dynamical degrees of Dinh and Nguyên~\cite{DN} and the theorem of Lo Bianco~\cite{LB}; those results are
+theirs. \Cref{thm:main,thm:four} and their proofs are new. Earlier agents of the project, OpenAI Codex agents connected to
+Math Brain, had proposed a curve quotient by a different route. The proofs given here (the reduction to the classification of
+Diller and Favre, the treatment of the abelian base and the fourfold example) were found and written by a single Claude agent
+(Anthropic, model Opus~5.5, high reasoning effort), working from the public texts of~\cite{PS,PS2} and the cited sources;
+each cited statement was checked against the source named in the citation. Two Google Gemini agents of the project then checked the proofs line by line and compared each
+cited statement with its source. No proof assistant was used. The authors directed and authorized the
+release of this paper, stand behind every mathematical claim, citation and any remaining error, and assume full scholarly
+responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{Cantat} S.~Cantat, \emph{Automorphisms and dynamics: a list of open problems}, in Proceedings of the International
+Congress of Mathematicians, Rio de Janeiro 2018, Vol.~II, 2018, 619--634.
+\bibitem{CK} W.-L.~Chow and K.~Kodaira, \emph{On analytic surfaces with two independent meromorphic functions},
+Proc. Nat. Acad. Sci. U.S.A. 38 (1952), 319--325, doi:10.1073/pnas.38.4.319.
+\bibitem{Con} B.~Conrad, \emph{A modern proof of Chevalley's theorem on algebraic groups}, J. Ramanujan Math. Soc. 17
+(2002), 1--18.
+\bibitem{Del} P.~Deligne, \emph{Théorème de Lefschetz et critères de dégénérescence de suites spectrales}, Publ. Math.
+IHÉS 35 (1968), 107--126, doi:10.1007/BF02698925.
+\bibitem{DF} J.~Diller and C.~Favre, \emph{Dynamics of bimeromorphic maps of surfaces}, Amer. J. Math. 123 (2001),
+1135--1169, doi:10.1353/ajm.2001.0038.
+\bibitem{DN} T.-C.~Dinh and V.-A.~Nguyên, \emph{Comparison of dynamical degrees for semi-conjugate meromorphic maps},
+Comment. Math. Helv. 86 (2011), 817--840, doi:10.4171/CMH/241.
+\bibitem{FG} W.~Fischer and H.~Grauert, \emph{Lokal-triviale Familien kompakter komplexer Mannigfaltigkeiten}, Nachr.
+Akad. Wiss. Göttingen Math.-Phys. Kl. II (1965), 89--94.
+\bibitem{Fuj} A.~Fujiki, \emph{On automorphism groups of compact Kähler manifolds}, Invent. Math. 44 (1978), 225--258.
+\bibitem{Har} R.~Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Mathematics 52, Springer, 1977.
+\bibitem{Lie} D.~I.~Lieberman, \emph{Compactness of the Chow scheme: applications to automorphisms and deformations of
+Kähler manifolds}, in Fonctions de plusieurs variables complexes III, Lecture Notes in Math. 670, Springer, 1978, 140--186.
+\bibitem{LB} F.~Lo Bianco, \emph{Bornes sur les degrés dynamiques d'automorphismes de variétés kählériennes: généralités et
+analyse du cas de la dimension 3}, Bull. Soc. Math. France 147 (2019), 469--514, arXiv:1712.08453.
+\bibitem{MO} H.~Matsumura and F.~Oort, \emph{Representability of group functors, and automorphisms of algebraic schemes},
+Invent. Math. 4 (1967), 1--25.
+\bibitem{Mil} J.~S.~Milne, \emph{Abelian varieties}, in Arithmetic Geometry (Storrs, 1984), Springer, 1986, 103--150.
+\bibitem{Mum} D.~Mumford, \emph{Abelian Varieties}, Tata Institute of Fundamental Research Studies in Mathematics 5,
+Oxford University Press, 1970.
+\bibitem{PS} J.~Paik and Y.~Shmalo, \emph{Invariant fibrations of projective threefolds with unipotent automorphisms},
+Zenodo, 2026, doi:10.5281/zenodo.25158482.
+\bibitem{PS2} J.~Paik and Y.~Shmalo, \emph{Invariant fibrations of threefolds without abundance}, Zenodo, 2026,
+doi:10.5281/zenodo.25243226.
+\bibitem{Ros} M.~Rosenlicht, \emph{Some basic theorems on algebraic groups}, Amer. J. Math. 78 (1956), 401--443.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, methodology and worked examples, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24150837}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\newpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small
+\begin{longtable}{>{\raggedright}p{0.175\textwidth}>{\raggedright}p{0.445\textwidth}p{0.145\textwidth}p{0.115\textwidth}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined at}\\ \hline
+\endfirsthead
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined at}\\ \hline
+\endhead
+\(X\) & the smooth complex projective variety carrying the automorphism; a threefold in \cref{thm:main} and its proof & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}}\\[2pt]
+\(f\) & the automorphism of \(X\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}}\\[2pt]
+\(f^*\) & the linear map induced by \(f\) on cohomology & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:fstar]{p.~\pageref*{nt:fstar}}}\\[2pt]
+\(H^*(X,\C)\) & the cohomology of \(X\) with coefficients in the complex numbers \(\C\); \(H^i\) is its part of degree~\(i\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:HX]{p.~\pageref*{nt:HX}}}\\[2pt]
+unipotent & said of a linear map whose difference from the identity is nilpotent & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:unip]{p.~\pageref*{nt:unip}}}\\[2pt]
+\(\mathrm{id}\) & the identity map & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:id]{p.~\pageref*{nt:id}}}\\[2pt]
+\(\pi\), \(B\) & a dominant rational map, written with a broken arrow, whose fibres \(f\) permutes, and its base, a normal projective variety of smaller positive dimension & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}}\\[2pt]
+\(\dim\) & the complex dimension of a variety & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:dim]{p.~\pageref*{nt:dim}}}\\[2pt]
+\(f_B\) & the birational transformation of \(B\) induced by \(f\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:fB]{p.~\pageref*{nt:fB}}}\\[2pt]
+\(\circ\) & composition of maps, the map on the right being applied first & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:fB]{p.~\pageref*{nt:fB}}}\\[2pt]
+invariant fibration \((B,\pi,f_B)\) & a base \(B\), a map \(\pi\) from \(X\) onto it and a birational transformation \(f_B\) of it that commute with \(f\); it is over a curve when \(B\) has dimension one & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:trip]{p.~\pageref*{nt:trip}}}\\[2pt]
+\(f^n\), \(n\) & the \(n\)-fold iterate of \(f\), whose action on cohomology is \((f^n)^*\), and its exponent & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:fn]{p.~\pageref*{nt:fn}}}\\[2pt]
+\(C\), \(\pi\), \(f_C\) & the smooth projective curve of \cref{thm:main}, the map from \(X\) onto it with connected general fibres, and the automorphism of \(C\) induced by \(f\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:C]{p.~\pageref*{nt:C}}}\\[2pt]
+\(S\) & the simple complex abelian surface of \cref{thm:four} & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}\\[2pt]
+\(t\) & in \cref{thm:four}, a point of infinite order of \(S\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:tS]{p.~\pageref*{nt:tS}}}\\[2pt]
+\(X=S\times S\) & the abelian fourfold of \cref{thm:four} & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:XS]{p.~\pageref*{nt:XS}}}\\[2pt]
+\(f(x,y)\) & the automorphism of \(S\times S\) in \cref{thm:four}, a shear followed by a translation; \(x\) and \(y\) are the two coordinates in \(S\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:fS]{p.~\pageref*{nt:fS}}}\\[2pt]
+\(\pi\), \(\Gamma\), \(f_\Gamma\) & in \cref{thm:four}, a rational map from \(S\times S\) onto a curve, the curve, and a birational transformation of it, shown not to exist together & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:piG]{p.~\pageref*{nt:piG}}}\\[2pt]
+\(\pi\), \(h\) & in the conventions, any rational map from \(X\) and any birational transformation of its target & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:pih]{p.~\pageref*{nt:pih}}}\\[2pt]
+commute with \(f\) & said of \(\pi\) and \(h\) when \(\pi\circ f=h\circ\pi\); then \(f\) permutes the fibres of \(\pi\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:comm]{p.~\pageref*{nt:comm}}}\\[2pt]
+\(t\) & in the conventions, any point of an abelian variety & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:t]{p.~\pageref*{nt:t}}}\\[2pt]
+\(\tau_t\) & translation by the point \(t\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\[2pt]
+\(A\), \(Z\) & in the conventions, any abelian variety and a closed subset of it & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Agen]{p.~\pageref*{nt:Agen}}}\\[2pt]
+\(\St(Z)\), \(a\) & the stabilizer of \(Z\), the closed subgroup of points \(a\) of the abelian variety with \(Z+a=Z\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:St]{p.~\pageref*{nt:St}}}\\[2pt]
+\(\lambda_1\) & the first dynamical degree of a dominant rational self-map & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}}\\[2pt]
+\(H^{1,1}\) & the part of the second cohomology of Hodge type \((1,1)\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:H11]{p.~\pageref*{nt:H11}}}\\[2pt]
+\(X\), \(f\) & in \cref{sec:pencil}, a normal projective variety and an automorphism of it & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:X2]{p.~\pageref*{nt:X2}}}\\[2pt]
+\(\psi\), \(\Gamma\), \(f_\Gamma\) & in \cref{lem:descend}, the given rational map from \(X\) onto a projective curve, the curve, and the birational transformation of it induced by \(f\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:psi2]{p.~\pageref*{nt:psi2}}}\\[2pt]
+\(C\), \(\pi\), \(f_C\) & in \cref{lem:descend}, the smooth curve obtained from \(\psi\), the map onto it with connected general fibres, and the induced automorphism of \(C\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:C2]{p.~\pageref*{nt:C2}}}\\[2pt]
+\(\C(X)\) & the field of rational functions on \(X\); likewise for other varieties & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:CX]{p.~\pageref*{nt:CX}}}\\[2pt]
+\(K\) & in the proof of \cref{lem:descend}, a field: the algebraic closure of \(\psi^*\C(\Gamma)\) in \(\C(X)\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:Kfield]{p.~\pageref*{nt:Kfield}}}\\[2pt]
+\(\psi^*\C(\Gamma)\) & the subfield of rational functions on \(X\) pulled back from \(\Gamma\) by \(\psi\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:psiCG]{p.~\pageref*{nt:psiCG}}}\\[2pt]
+\(r\) & in the proof of \cref{lem:descend}, a rational function, on \(X\) or on \(\Gamma\); composition with \(f\) sends \(r\) to \(r\circ f\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:r2]{p.~\pageref*{nt:r2}}}\\[2pt]
+\(\nu\), \(\widetilde X\) & a resolution of the indeterminacy of \(\pi\) and its normal source & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}}\\[2pt]
+\(\tilde\pi\) & the composite \(\pi\circ\nu\), a morphism from \(\widetilde X\) to~\(C\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:pitilde]{p.~\pageref*{nt:pitilde}}}\\[2pt]
+\(C'\) & the intermediate curve in the Stein factorization of \(\tilde\pi\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:Cp]{p.~\pageref*{nt:Cp}}}\\[2pt]
+\(\rho\), \(\Gamma\), \(f_\Gamma\) & in \cref{lem:finite}, a rational map from the base \(B\) onto a curve, the curve, and the birational transformation of it induced by \(f_B\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:rho2]{p.~\pageref*{nt:rho2}}}\\[2pt]
+\(\psi\) & in the proof of \cref{lem:finite}, the composite of \(\pi\) and \(\rho\) & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:psirho]{p.~\pageref*{nt:psirho}}}\\[2pt]
+\(k\) & in the proof of \cref{lem:finite}, a positive exponent for which the iterate of \(f_B\) is the identity & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:k2]{p.~\pageref*{nt:k2}}}\\[2pt]
+\(\rho\), \(\mathbf P^1\) & for \(f_B\) of finite order, a nonconstant invariant rational function on \(B\), and the projective line, its target & \mbox{\hyperref[sec:pencil]{\S\ref*{sec:pencil}}} & \mbox{\hyperref[nt:P1]{p.~\pageref*{nt:P1}}}\\[2pt]
+\(B'\) & in \cref{prop:base}, a smooth projective surface & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:Bp]{p.~\pageref*{nt:Bp}}}\\[2pt]
+\(\varphi\) & a birational transformation of \(B'\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}}\\[2pt]
+\(n\) & in \cref{prop:base}, an exponent at least one for which \(\varphi^n\) is an automorphism acting trivially on second cohomology & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:n3]{p.~\pageref*{nt:n3}}}\\[2pt]
+\(H^2(B',\mathbf R)\) & the second cohomology of \(B'\) with coefficients in the real numbers \(\mathbf R\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:HR]{p.~\pageref*{nt:HR}}}\\[2pt]
+\(\rho\), \(\Gamma\), \(f_\Gamma\) & in \cref{prop:base}, a rational map from \(B'\) onto a curve, the curve, and the birational transformation of it induced by \(\varphi\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:rho3]{p.~\pageref*{nt:rho3}}}\\[2pt]
+\(\Aut^0(B')\) & the identity component of the automorphism group of \(B'\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:Aut0]{p.~\pageref*{nt:Aut0}}}\\[2pt]
+\(h\) & in the proof of \cref{prop:base}, the automorphism \(\varphi^n\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:h3]{p.~\pageref*{nt:h3}}}\\[2pt]
+\(\gamma_0\), \(m\) & a power of \(h\) lying in \(\Aut^0(B')\), and its exponent & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:gamma0]{p.~\pageref*{nt:gamma0}}}\\[2pt]
+\(G\) & the Zariski closure of the group generated by \(\gamma_0\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}}\\[2pt]
+\(\Gamma_\varphi\) & the closure of the graph of \(\varphi\) in \(B'\times B'\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:Gphi]{p.~\pageref*{nt:Gphi}}}\\[2pt]
+\(\gamma\) & an element of \(\Aut^0(B')\), acting on \(B'\times B'\) by \(\gamma\times\gamma\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}}\\[2pt]
+\(G^0\) & the identity component of \(G\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:G0]{p.~\pageref*{nt:G0}}}\\[2pt]
+\(R\) & a closed connected subgroup of \(G^0\) of dimension one & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:Rsub]{p.~\pageref*{nt:Rsub}}}\\[2pt]
+\(\C(B')^R\) & the field of rational functions on \(B'\) invariant under \(R\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:CBR]{p.~\pageref*{nt:CBR}}}\\[2pt]
+\(r\) & in the proof of \cref{prop:base}, a rational function on \(B'\); composition with \(\varphi\) sends \(r\) to \(r\circ\varphi\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:r3]{p.~\pageref*{nt:r3}}}\\[2pt]
+\(L\), \(G^0/L\) & the connected linear closed subgroup of \(G^0\) in Chevalley's theorem, and the quotient, an abelian variety & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\[2pt]
+\(\mathbf G_m\), \(\mathbf G_a\) & the multiplicative and the additive algebraic group & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:Gm]{p.~\pageref*{nt:Gm}}}\\[2pt]
+\(x\) & in the proof of \cref{prop:base}, a point of \(B'\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:x3]{p.~\pageref*{nt:x3}}}\\[2pt]
+\(M_x\) & the identity component of the stabilizer of \(x\) in \(G^0\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:Mx]{p.~\pageref*{nt:Mx}}}\\[2pt]
+\(d_0\) & the least dimension of the groups \(M_x\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:d0]{p.~\pageref*{nt:d0}}}\\[2pt]
+\(U\) & the dense open set of points \(x\) at which \(M_x\) has dimension \(d_0\) & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\[2pt]
+\(M\) & an abelian subvariety of \(G^0\) fixing every point of \(U\), shown to be trivial & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\[2pt]
+\(x_0\), \(a\) & a point of the abelian surface \(B'\), and any element by which it is translated & \mbox{\hyperref[sec:bounded]{\S\ref*{sec:bounded}}} & \mbox{\hyperref[nt:x0]{p.~\pageref*{nt:x0}}}\\[2pt]
+\(A\) & in \cref{sec:abelian}, a simple abelian surface & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\[2pt]
+\(t\) & in \cref{sec:abelian}, a point of infinite order of \(A\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:tA]{p.~\pageref*{nt:tA}}}\\[2pt]
+\(Z\) & in \cref{lem:dense}, a closed subset of \(A\) invariant under translation by \(t\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:Z4]{p.~\pageref*{nt:Z4}}}\\[2pt]
+\(r\) & in \cref{lem:dense}, a rational function on \(A\) invariant under \(\tau_t\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:r4]{p.~\pageref*{nt:r4}}}\\[2pt]
+\(X\), \(f\) & in \cref{prop:abelian}, a smooth projective threefold and an automorphism of it & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:X4]{p.~\pageref*{nt:X4}}}\\[2pt]
+\(\pi\) & in \cref{prop:abelian}, a dominant rational map from \(X\) to \(A\) with connected general fibres, shown to be a smooth morphism & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:piA]{p.~\pageref*{nt:piA}}}\\[2pt]
+\(Z\) & in the proof of \cref{prop:abelian}, the image in \(A\) of the points where \(\pi\) is not smooth & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:Zcrit]{p.~\pageref*{nt:Zcrit}}}\\[2pt]
+\(\mathcal O_X\), \(\mathcal O_A\), \(\pi_*\) & the structure sheaves of \(X\) and \(A\), and the direct image of sheaves under \(\pi\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}}\\[2pt]
+\(g\) & the genus of the fibres of \(\pi\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:genus]{p.~\pageref*{nt:genus}}}\\[2pt]
+\(\mu\), \(M_g\) & the morphism sending a point of \(A\) to the class of the fibre over it, and the coarse moduli space of curves of genus \(g\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}}\\[2pt]
+\(a\) & in the proof of \cref{prop:abelian}, a point of \(A\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:a4]{p.~\pageref*{nt:a4}}}\\[2pt]
+\(C_0\) & the curve to which all fibres of \(\pi\) are isomorphic & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:C0]{p.~\pageref*{nt:C0}}}\\[2pt]
+\(\eta\), \(c_1\), \(K_X\) & a rational class of degree two on \(X\) restricting to the generator on each fibre, the first Chern class, and the canonical bundle of \(X\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\[2pt]
+\(H^*(X,\Q)\), \(\pi^*\) & the cohomology of \(X\) with coefficients in the rational numbers \(\Q\), and pull-back by \(\pi\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:HQ]{p.~\pageref*{nt:HQ}}}\\[2pt]
+\(\beta\) & the class on \(A\) whose pull-back is \(f^*\eta-\eta\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}}\\[2pt]
+\(f^*-1\) & the difference of \(f^*\) and the identity; the symbol \(1\) also denotes the identity in \(u-1\), \(u^k=1\) and similar formulas & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:one]{p.~\pageref*{nt:one}}}\\[2pt]
+\(H^1(C_0,\Z)\) & the first cohomology of \(C_0\) with coefficients in the integers \(\Z\); likewise for other varieties & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:HZ]{p.~\pageref*{nt:HZ}}}\\[2pt]
+\(P\) & the group of automorphisms of \(C_0\) acting trivially on \(H^1(C_0,\Z)\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}\\[2pt]
+\(\Aut(C_0)/P\) & the finite quotient of the automorphism group of \(C_0\) by \(P\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:AutC]{p.~\pageref*{nt:AutC}}}\\[2pt]
+\(\pi_1(A)\) & the fundamental group of \(A\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:pi1]{p.~\pageref*{nt:pi1}}}\\[2pt]
+\(m\) & in the proof of \cref{prop:abelian}, a positive integer for which \(m\,\pi_1(A)\) lies in the kernel of the monodromy homomorphism & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:m4]{p.~\pageref*{nt:m4}}}\\[2pt]
+\(A''\), \([m]\) & a copy of \(A\), and multiplication by \(m\) from \(A''\) to \(A\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:App]{p.~\pageref*{nt:App}}}\\[2pt]
+\(X''\) & the fibre product of \(X\) and \(A''\) over \(A\), formed with \(\pi\) and \([m]\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:Xpp]{p.~\pageref*{nt:Xpp}}}\\[2pt]
+\(p\), \(\pi''\) & the projections of \(X''\) to \(X\) and to \(A''\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:p4]{p.~\pageref*{nt:p4}}}\\[2pt]
+\(t''\) & a point of \(A''\) with \(mt''=t\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:tpp]{p.~\pageref*{nt:tpp}}}\\[2pt]
+\(f''(x,a)\) & the automorphism of \(X''\) lifting \(f\); here \(x\) is a point of \(X\) and \(a\) a point of \(A''\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:fpp]{p.~\pageref*{nt:fpp}}}\\[2pt]
+\(\psi_a(c)\) & for \(g\ge2\), the automorphism of \(C_0\) by which \(f''\) maps the fibre over the point \(a\) of \(A''\), applied to a point \(c\) of \(C_0\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:psia]{p.~\pageref*{nt:psia}}}\\[2pt]
+\(\psi\) & in the proof of \cref{prop:abelian}, the common value of the automorphisms \(\psi_a\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:psi4]{p.~\pageref*{nt:psi4}}}\\[2pt]
+\(k\) & for \(g\ge2\), the order of \(\psi\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:k4]{p.~\pageref*{nt:k4}}}\\[2pt]
+\(R^1\pi''_*\Q\) & the local system on \(A''\) formed by the first rational cohomology of the fibres of \(\pi''\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:R1]{p.~\pageref*{nt:R1}}}\\[2pt]
+\(b_1\) & the first Betti number & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:b1]{p.~\pageref*{nt:b1}}}\\[2pt]
+\(F\) & a fibre of \(\pi''\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\[2pt]
+\(W\), \(\Alb(X'')\) & the Albanese variety of \(X''\), an abelian threefold & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}}\\[2pt]
+\(\Phi\) & the Albanese map from \(X''\) to \(W\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}}\\[2pt]
+\(\theta\) & the morphism from \(W\) to \(A''\) through which \(\pi''\) factors & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\[2pt]
+\(\Phi|_F\) & the restriction of \(\Phi\) to the fibre \(F\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:PhiF]{p.~\pageref*{nt:PhiF}}}\\[2pt]
+\(H_1(F,\Q)\) & the first homology of \(F\) with rational coefficients; likewise for \(W\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:H1]{p.~\pageref*{nt:H1}}}\\[2pt]
+\(x\), \(d\Phi_x\) & for \(g=1\), a point of \(X''\) and the differential of \(\Phi\) at it; the letter \(d\) denotes the differential also for \(\pi''\) and \(\theta\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:dPhi]{p.~\pageref*{nt:dPhi}}}\\[2pt]
+\(E\) & the identity component of the kernel of \(\pi''\), an elliptic curve & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}}\\[2pt]
+\(c\), \(u\) & for \(g=1\), the point of \(X''\) and the group automorphism of \(X''\) for which \(f''\) is \(u\) followed by translation by \(c\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:cu]{p.~\pageref*{nt:cu}}}\\[2pt]
+\(\ker\pi''\) & the kernel of the homomorphism \(\pi''\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:ker]{p.~\pageref*{nt:ker}}}\\[2pt]
+\(k\) & for \(g=1\), the order of the restriction of \(u\) to~\(E\) & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:k1]{p.~\pageref*{nt:k1}}}\\[2pt]
+\(X''/E\) & the quotient of \(X''\) by \(E\), an abelian surface & \mbox{\hyperref[sec:abelian]{\S\ref*{sec:abelian}}} & \mbox{\hyperref[nt:XE]{p.~\pageref*{nt:XE}}}\\[2pt]
+\((B,\pi,f_B)\) & in the proof of \cref{thm:main}, the invariant fibration with which the argument starts; a base of dimension two is replaced by a resolution of its singularities & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:trip5]{p.~\pageref*{nt:trip5}}}\\[2pt]
+\(\psi\) & in the proof of \cref{thm:main}, the map \(\pi\) when \(B\) is a curve & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:psi5]{p.~\pageref*{nt:psi5}}}\\[2pt]
+\(p\) & in the proof of \cref{thm:main}, the index of the dynamical degrees that are compared & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:p5]{p.~\pageref*{nt:p5}}}\\[2pt]
+\(\lambda_1(f|\pi)\) & the relative first dynamical degree of \(f\) with respect to \(\pi\) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:rel]{p.~\pageref*{nt:rel}}}\\[2pt]
+\(B'\) & in the proof of \cref{thm:main}, a smooth compact Kähler surface birational to \(B\), shown to be projective; the conjugate of \(f_B\) on \(B'\) is again written \(f_B\) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:B5]{p.~\pageref*{nt:B5}}}\\[2pt]
+\(f_B^n\), \(n\) & an iterate of \(f_B\), and its exponent; in the bounded case an iterate that is an automorphism isotopic to the identity & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:n5]{p.~\pageref*{nt:n5}}}\\[2pt]
+\(\varphi\) & in the proof of \cref{thm:main}, the transformation \(f_B\) of \(B'\) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:phi5]{p.~\pageref*{nt:phi5}}}\\[2pt]
+\(A\), \(t\) & in the proof of \cref{thm:main}, the surface \(B'\) when it is a simple abelian surface, and the point of infinite order by which \(f_B\) translates & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:A5]{p.~\pageref*{nt:A5}}}\\[2pt]
+\(u\) & in \cref{sec:four}, the shear of \(S\times S\) sending \((x,y)\) to \((x,x+y)\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}}\\[2pt]
+\(\tau_{(t,0)}\) & translation of \(S\times S\) by \(t\) in the first factor & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:tau0]{p.~\pageref*{nt:tau0}}}\\[2pt]
+\(u^*\) & the linear map induced by \(u\) on cohomology & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:ustar]{p.~\pageref*{nt:ustar}}}\\[2pt]
+\(\Lambda^*\) & the exterior algebra & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:Lam]{p.~\pageref*{nt:Lam}}}\\[2pt]
+\(p_1\) & the projection of \(S\times S\) to its first factor & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:p1]{p.~\pageref*{nt:p1}}}\\[2pt]
+\(\pi\), \(\Gamma\), \(f_\Gamma\) & in the proof of \cref{thm:four}, the supposed map, curve and transformation, with the curve taken smooth and projective, so that \(f_\Gamma\) is an automorphism & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:piG6]{p.~\pageref*{nt:piG6}}}\\[2pt]
+\(c\) & in \cref{sec:four}, a point of \(\Gamma\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:c6]{p.~\pageref*{nt:c6}}}\\[2pt]
+\(D_c\) & the closure of the fibre of \(\pi\) over \(c\), an effective divisor & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:Dc]{p.~\pageref*{nt:Dc}}}\\[2pt]
+\(\delta\), \(\NS(X)\) & the common class of the divisors \(D_c\), and the Néron--Severi group of \(X\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}}\\[2pt]
+\(T_0X\) & the tangent space of \(X\) at the origin \(0\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:T0]{p.~\pageref*{nt:T0}}}\\[2pt]
+\(du\) & the differential of \(u\) at the origin & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:du]{p.~\pageref*{nt:du}}}\\[2pt]
+\(H_1(X,\Z)\) & the first integral homology of \(X\), a lattice in the tangent space & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:H1Z]{p.~\pageref*{nt:H1Z}}}\\[2pt]
+\(u^n\), \(n\) & an iterate of \(u\), and its exponent & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:n6]{p.~\pageref*{nt:n6}}}\\[2pt]
+\(K_c\) & the identity component of \(\St(D_c)\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:Kc]{p.~\pageref*{nt:Kc}}}\\[2pt]
+\(K\) & in \cref{sec:four}, an abelian subvariety of \(X\): the identity component of \(\St(D_c)\) for every general \(c\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\[2pt]
+\(\Sigma\) & a Zariski dense set of points \(c\) at which \(K_c=K\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:Sigma]{p.~\pageref*{nt:Sigma}}}\\[2pt]
+\(k\) & in \cref{sec:four}, a point of \(K\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:k6]{p.~\pageref*{nt:k6}}}\\[2pt]
+\(D\), \(a\) & in \cref{sec:four}, any divisor on \(X\) and any point of \(X\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:D6]{p.~\pageref*{nt:D6}}}\\[2pt]
+\(N\) & the endomorphism \(u-1\) of \(X\), sending \((x,y)\) to \((0,x)\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\[2pt]
+\(0\times S\) & the second factor of \(S\times S\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:zS]{p.~\pageref*{nt:zS}}}\\[2pt]
+\(\bar\pi\) & the rational map from \(S\) to \(\Gamma\) through which \(\pi\) factors & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:pibar]{p.~\pageref*{nt:pibar}}}\\[2pt]
+\(I\) & the indeterminacy locus of \(\bar\pi\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}}\\[2pt]
+\(\Phi_0\) & a fibre of \(\bar\pi\), a divisor on \(S\); its self-intersection number is \(\Phi_0^2\) & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:Phi0]{p.~\pageref*{nt:Phi0}}}\\[2pt]
+\(f(x,y,z)\) & an automorphism of a product of three elliptic curves; \(x\), \(y\) and \(z\) are the coordinates in the factors & \mbox{\hyperref[sec:open]{Open problems}} & \mbox{\hyperref[nt:fopen]{p.~\pageref*{nt:fopen}}}\\[2pt]
+\end{longtable}
+\endgroup
+\end{document}
